@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PillButton } from "@/components/landing/pill-button";
 import { Em } from "@/components/landing/section";
 import { GITHUB_URL, HERO } from "@/lib/landing-content";
 import { DEMO_MATTER_ID } from "@/lib/matters";
@@ -22,12 +22,10 @@ export function Hero() {
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">{HERO.sub}</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <Link href={`/workspace?matter=${DEMO_MATTER_ID}`} className="rounded-md bg-accent-600 px-5 py-2.5 text-sm font-semibold text-stone-50">
-            Open workspace
-          </Link>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="rounded-md border border-stone-300 px-5 py-2.5 text-sm text-stone-800">
+          <PillButton href={`/workspace?matter=${DEMO_MATTER_ID}`}>Open workspace</PillButton>
+          <PillButton href={GITHUB_URL} variant="ghost" external>
             View on GitHub
-          </a>
+          </PillButton>
         </div>
       </div>
     </section>
