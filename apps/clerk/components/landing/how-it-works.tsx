@@ -1,0 +1,18 @@
+import { Em, Section } from "@/components/landing/section";
+import { STEPS } from "@/lib/landing-content";
+
+export function HowItWorks() {
+  return (
+    <Section id="how" eyebrow="How it works" title={<>Names stay home. <Em>Reasoning travels.</Em></>}>
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {STEPS.map((s) => (
+          <li key={s.n} className="flex flex-col rounded-3xl border border-stone-200 bg-white p-7">
+            <span className="font-mono text-xs text-accent-800">{s.n}</span>
+            <h3 className="mt-6 text-xl font-normal text-stone-900">{s.title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-stone-600">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
