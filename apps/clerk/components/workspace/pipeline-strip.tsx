@@ -43,12 +43,12 @@ export function PipelineStrip({ progress, matterTitle = "matter" }: { progress: 
   };
   const failed = STEPS.some((s) => progress.steps[s.id].status === "error");
   return (
-    <div className="overflow-hidden rounded-lg border border-stone-200 bg-white font-mono text-[13px]" aria-label="Pipeline progress">
-      <div className="flex items-center justify-between border-b border-stone-200 px-4 py-2 text-xs text-stone-500">
+    <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white font-mono text-[13px]" aria-label="Pipeline progress">
+      <div className="flex items-center justify-between border-b border-stone-200 px-6 py-3 text-[11px] uppercase tracking-[0.15em] text-stone-500">
         <span>pipeline</span>
         {failed && <span className="rounded border border-red-300 px-1.5 text-red-700">fail-closed</span>}
       </div>
-      <div className="px-4 py-3 leading-6">
+      <div className="px-6 py-4 leading-6">
         <p className="truncate text-stone-500">
           $ <span className="text-stone-900">splita ask --matter {slug(matterTitle)}</span>
         </p>

@@ -68,14 +68,14 @@ function Workspace() {
   }
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 px-6 py-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-28 lg:h-[calc(100vh-8.5rem)]">
         <MatterList matters={matters} selectedId={selected?.id ?? null} onSelect={select} onCreate={create} />
       </aside>
 
-      <main className="min-w-0 space-y-5">
+      <main className="min-w-0 space-y-6">
         {!loaded ? (
-          <div className="h-96 animate-pulse rounded-lg bg-stone-100" />
+          <div className="h-96 animate-pulse rounded-3xl bg-stone-100" />
         ) : selected ? (
           <>
             <div className="flex items-center gap-3">
@@ -83,12 +83,12 @@ function Workspace() {
                 aria-label="Matter name"
                 value={selected.title}
                 onChange={(e) => update(selected.id, { title: e.target.value })}
-                className="min-w-0 flex-1 bg-transparent text-2xl font-semibold tracking-tight outline-none focus-visible:outline-2"
+                className="min-w-0 flex-1 bg-transparent text-4xl font-light tracking-tight text-stone-900 outline-none focus-visible:outline-2"
               />
               <button
                 type="button"
                 onClick={() => void discard(selected.id)}
-                className="shrink-0 rounded-md px-2 py-1 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-800"
+                className="shrink-0 rounded-full border border-stone-300 px-3 py-1.5 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-800"
               >
                 {selected.id === DEMO_MATTER_ID ? "Reset demo" : "Delete matter"}
               </button>
@@ -108,7 +108,7 @@ function Workspace() {
             )}
             {state.busy && state.stream && <StreamingAnswer cloud={state.stream.cloud} restored={state.stream.restored} />}
             {state.busy && !state.stream && (
-              <section aria-hidden className="rounded-lg border border-stone-200 bg-white p-6">
+              <section aria-hidden className="rounded-3xl border border-stone-200 bg-white p-6">
                 <div className="h-4 w-40 animate-pulse rounded bg-stone-100" />
                 <div className="mt-5 space-y-2.5">
                   {[92, 85, 96, 70, 88, 60].map((w) => (
@@ -122,7 +122,7 @@ function Workspace() {
             {outcome?.kind === "setup-error" && <FailureNotice stage="detect" error={{ message: outcome.message }} />}
             {outcome?.kind === "preview" && (
               <>
-                <div role="status" className="rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-700">
+                <div role="status" className="rounded-3xl border border-stone-200 bg-white px-6 py-4 text-sm text-stone-700">
                   <strong className="font-semibold">Offline preview. Nothing was sent.</strong> Detection ran on this device; this is exactly
                   what the cloud would receive once you&apos;re back online and press Ask privately.
                 </div>
@@ -142,7 +142,7 @@ function Workspace() {
                 }} />}
                 <AnswerPanel matterId={selected.id} answer={outcome.result.answer} />
                 <div className="flex items-center justify-between">
-                  <h2 className="text-sm font-semibold text-stone-800">What left this device</h2>
+                  <h2 className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">What left this device</h2>
                   <button
                     type="button"
                     role="switch"

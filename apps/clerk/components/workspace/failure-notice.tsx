@@ -4,7 +4,7 @@ import { explainFailure } from "@/lib/explain-failure";
 export function FailureNotice({ stage, error }: { stage: Stage; error: { name?: string; message: string } }) {
   const f = explainFailure(stage, error);
   return (
-    <section role="alert" className="rounded-lg border border-stone-200 bg-white p-5">
+    <section role="alert" className="rounded-3xl border border-stone-200 bg-white p-5">
       <div className="flex items-start gap-3">
         <span aria-hidden className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-50 text-sm text-accent-700">
           ⛨

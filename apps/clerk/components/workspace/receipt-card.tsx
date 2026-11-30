@@ -29,10 +29,10 @@ export function ReceiptCard({ receipt, mode, verify }: { receipt: Receipt; mode:
   const t = receipt.timings;
   const total = Object.values(t).reduce((a, b) => a + b, 0) || 1;
   return (
-    <section aria-labelledby="receipt-h" className="rounded-lg border border-stone-200 bg-white">
+    <section aria-labelledby="receipt-h" className="rounded-3xl border border-stone-200 bg-white">
       <header className="flex items-center justify-between gap-3 border-b border-stone-200 px-6 py-3">
         <div>
-          <h2 id="receipt-h" className="flex items-center gap-2 text-sm font-semibold text-stone-800">
+          <h2 id="receipt-h" className="flex items-center gap-2 text-sm font-medium text-stone-900">
             Privacy receipt
             <span className="rounded border border-accent-600/50 px-1.5 font-mono text-[11px] font-normal text-accent-800">sealed · receipt</span>
           </h2>

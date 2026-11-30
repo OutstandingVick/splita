@@ -26,9 +26,9 @@ function highlight(text: string): ReactNode[] {
 export function StreamingAnswer({ cloud, restored }: { cloud: string; restored: string }) {
   return (
     <div className="grid gap-4 md:grid-cols-2" aria-live="off">
-      <section className="min-w-0 rounded-lg border border-stone-200 bg-white">
-        <header className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5">
-          <h2 className="text-sm font-semibold">Answer</h2>
+      <section className="min-w-0 rounded-3xl border border-stone-200 bg-white">
+        <header className="flex items-center justify-between border-b border-stone-200 px-6 py-3.5">
+          <h2 className="text-sm font-medium text-stone-900">Answer</h2>
           <span className="flex items-center gap-1.5 text-xs text-accent-700">
             <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent-600" />
             Restoring on this device
@@ -38,9 +38,9 @@ export function StreamingAnswer({ cloud, restored }: { cloud: string; restored: 
           <Markdown text={restored} />
         </div>
       </section>
-      <section className="min-w-0 rounded-lg border border-stone-200 bg-white">
-        <header className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5">
-          <h2 className="text-sm font-semibold">Cloud&apos;s view</h2>
+      <section className="min-w-0 rounded-3xl border border-stone-200 bg-white">
+        <header className="flex items-center justify-between border-b border-stone-200 px-6 py-3.5">
+          <h2 className="text-sm font-medium text-stone-900">Cloud&apos;s view</h2>
           <span className="text-xs text-stone-500">Streaming · stand-ins only</span>
         </header>
         <pre data-testid="cloud-stream" className="max-h-[28rem] overflow-auto whitespace-pre-wrap px-4 py-3 font-mono text-[12.5px] leading-relaxed text-stone-700">

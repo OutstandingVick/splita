@@ -27,11 +27,11 @@ export function MatterList({
   return (
     <nav aria-label="Matters" className="flex h-full flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-500">Matters</h2>
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">Matters</h2>
         <button
           type="button"
           onClick={() => setAdding((v) => !v)}
-          className="rounded-md px-2 py-1 text-xs font-medium text-accent-700 hover:bg-accent-50"
+          className="rounded-full px-2.5 py-1 text-xs font-medium text-accent-700 hover:bg-accent-50"
         >
           + New matter
         </button>
@@ -45,9 +45,9 @@ export function MatterList({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) => e.key === "Escape" && setAdding(false)}
-            className="min-w-0 flex-1 rounded-md border border-stone-300 bg-white px-2 py-1.5 text-sm"
+            className="min-w-0 flex-1 rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm"
           />
-          <button type="submit" className="rounded-md bg-stone-900 px-3 text-xs font-medium text-white">
+          <button type="submit" className="rounded-full bg-accent-600 px-3 text-xs font-medium text-stone-50">
             Add
           </button>
         </form>
@@ -61,7 +61,7 @@ export function MatterList({
                 type="button"
                 onClick={() => onSelect(m.id)}
                 aria-current={active ? "true" : undefined}
-                className={`w-full rounded-lg px-3 py-2 text-left text-sm ${active ? "bg-white font-medium shadow-sm ring-1 ring-stone-200" : "text-stone-700 hover:bg-white/70"}`}
+                className={`w-full rounded-2xl border px-4 py-2.5 text-left text-sm transition-colors ${active ? "border-stone-300 bg-white text-stone-900" : "border-transparent text-stone-600 hover:bg-white"}`}
               >
                 <span className="block truncate">{m.title}</span>
                 <span className="mt-0.5 block text-xs font-normal text-stone-500">

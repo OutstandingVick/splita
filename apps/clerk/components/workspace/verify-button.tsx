@@ -35,7 +35,7 @@ export function VerifyButton({ receipt, payload }: { receipt: Receipt; payload: 
       type="button"
       onClick={() => void verify()}
       disabled={check === "checking"}
-      className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-60"
+      className="rounded-3xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-60"
     >
       {check === "checking" ? "Verifying…" : "Verify"}
     </button>

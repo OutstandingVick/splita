@@ -50,12 +50,12 @@ export function AnswerPanel({ matterId, answer }: { matterId: string; answer: st
   }
 
   return (
-    <section className="rounded-lg border border-stone-200 bg-white" aria-labelledby="answer-h">
+    <section className="rounded-3xl border border-stone-200 bg-white" aria-labelledby="answer-h">
       <div className="flex items-center justify-between border-b border-stone-200 px-6 py-3">
-        <h2 id="answer-h" className="text-sm font-semibold text-stone-800">
+        <h2 id="answer-h" className="text-sm font-medium text-stone-900">
           Answer <span className="font-normal text-stone-500">· restored on this device</span>
         </h2>
-        <button type="button" onClick={explainSelection} className="rounded-md px-2 py-1 text-xs font-medium text-accent-700 hover:bg-accent-50">
+        <button type="button" onClick={explainSelection} className="rounded-full px-2 py-1 text-xs font-medium text-accent-700 hover:bg-accent-50">
           Explain selection
         </button>
       </div>

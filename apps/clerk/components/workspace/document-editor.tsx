@@ -77,7 +77,7 @@ export function DocumentEditor({
   return (
     <div className="space-y-3">
       <div className="flex items-end justify-between gap-3">
-        <label htmlFor={docId} className="text-sm font-medium text-stone-800">
+        <label htmlFor={docId} className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">
           Document
         </label>
         <div className="flex items-center gap-3 text-xs">
@@ -85,7 +85,7 @@ export function DocumentEditor({
             type="button"
             disabled={reading}
             onClick={() => fileRef.current?.click()}
-            className="rounded-md px-2 py-1 font-medium text-accent-700 hover:bg-accent-50 disabled:opacity-60"
+            className="rounded-full px-2.5 py-1 font-medium text-accent-700 hover:bg-accent-50 disabled:opacity-60"
           >
             {reading ? "Reading PDF…" : "Upload .pdf or .txt"}
           </button>
@@ -93,7 +93,7 @@ export function DocumentEditor({
         </div>
       </div>
       {(fileError || fileNote) && (
-        <p role={fileError ? "alert" : "status"} className={`rounded-lg px-3 py-2 text-xs ${fileError ? "bg-amber-50 text-amber-900" : "bg-accent-50 text-accent-800"}`}>
+        <p role={fileError ? "alert" : "status"} className={`rounded-full px-4 py-2 text-xs ${fileError ? "bg-amber-50 text-amber-900" : "bg-accent-50 text-accent-800"}`}>
           {fileError ?? fileNote}
         </p>
       )}
@@ -103,9 +103,9 @@ export function DocumentEditor({
         onChange={(e) => onDocument(e.target.value)}
         placeholder="Paste a letter, contract or statement. Identities are detected on this device before anything is sent."
         spellCheck={false}
-        className="h-64 w-full resize-y rounded-lg border border-stone-300 bg-white p-4 font-mono text-[13px] leading-relaxed text-stone-800 placeholder:font-sans placeholder:text-stone-400"
+        className="h-64 w-full resize-y rounded-3xl border border-stone-200 bg-white p-6 font-mono text-[13px] leading-relaxed text-stone-800 placeholder:font-sans placeholder:text-stone-400"
       />
-      <label htmlFor={qId} className="block text-sm font-medium text-stone-800">
+      <label htmlFor={qId} className="block font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">
         Question
       </label>
       <div className="flex gap-3">
@@ -117,13 +117,13 @@ export function DocumentEditor({
             if (e.key === "Enter" && canAsk) onAsk();
           }}
           placeholder="e.g. Does the employee have a claim? List the amounts owed."
-          className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-sm"
+          className="min-w-0 flex-1 rounded-full border border-stone-200 bg-white px-5 py-3 text-sm"
         />
         <button
           type="button"
           onClick={onAsk}
           disabled={!canAsk}
-          className={`shrink-0 rounded-lg px-5 py-2.5 text-sm font-medium shadow-sm disabled:cursor-not-allowed disabled:bg-stone-300 ${online ? "bg-accent-700 text-white hover:bg-accent-800" : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50"}`}
+          className={`shrink-0 rounded-full px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:bg-stone-300 ${online ? "bg-accent-600 text-stone-50 hover:bg-accent-800" : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50"}`}
         >
           {busy ? "Working…" : online ? "Ask privately" : "Preview on device"}
         </button>
