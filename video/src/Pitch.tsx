@@ -1,4 +1,4 @@
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { Badges } from "./scenes/Badges";
 import { BackByHand } from "./scenes/BackByHand";
 import { Chore } from "./scenes/Chore";
@@ -21,6 +21,8 @@ const ORDER: Array<[SceneName, React.FC]> = [
 // Part 1 of the Splita demo video: the pitch. Ends on a still frame for the cut to the screen demo.
 export const SplitaPitch: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: "#0a0a0a" }}>
+    {/* Voiceover recorded to the scene table in README.md; 40.16s, the last 0.16s is trimmed. */}
+    <Audio src={staticFile("voiceover.mp3")} />
     {ORDER.map(([name, Scene]) => (
       <Sequence key={name} name={name} from={sec(SCENES[name].start)} durationInFrames={sec(SCENES[name].duration)}>
         <Scene />

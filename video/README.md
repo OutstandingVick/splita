@@ -34,5 +34,11 @@ panel 02, at 0:27.1).
 
 Matches the app (`apps/clerk/app/globals.css`): near-black page with a faint grid, 1px borders,
 the sage accent `#8fbe8e`, amber `#fcd34d` for spans found by rules and violet `#c4b5fd` for spans
-found by Gemini Nano. Snippet text is the app's demo fixture (`apps/clerk/lib/fixtures.ts`). No
-music; fonts fall back to the system sans and mono, so there are no font downloads.
+found by Gemini Nano. Snippet text is the app's demo fixture (`apps/clerk/lib/fixtures.ts`). Fonts
+fall back to the system sans and mono, so there are no font downloads.
+
+## Voiceover
+
+`public/voiceover.mp3` (40.16s) plays from 0:00, recorded to the scene table above; its last 0.16s
+is silence and falls past the end. To replace it, overwrite the file and re-render. If you retime
+scenes in `src/timing.ts`, the voiceover doesn't move with them.
