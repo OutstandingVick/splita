@@ -8,7 +8,14 @@ export function Hero() {
     <section className="relative overflow-hidden">
       <div aria-hidden className="splita-grid absolute inset-0" />
       <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-28 text-center">
-        <h1 className="text-5xl font-light leading-[1.05] tracking-tight text-stone-900 sm:text-7xl">
+        <p className="flex items-center gap-3 text-sm text-stone-600">
+          <span className="font-semibold text-stone-900">splita</span>
+          <span aria-hidden className="text-stone-400">
+            +
+          </span>
+          <span>Firebase AI Logic</span>
+        </p>
+        <h1 className="mt-8 text-5xl font-light leading-[1.05] tracking-tight text-stone-900 sm:text-7xl">
           Manual redaction,
           <br />
           <Em>automated.</Em>
