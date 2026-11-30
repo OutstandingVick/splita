@@ -4,7 +4,7 @@
 
 Ask a cloud model about a confidential document without ever sending it who the document is about. Splita splits identities off on your device (Gemini Nano + rules), lets Gemini in the cloud reason only on stand-ins, and restores the real names locally. A hash-chained receipt proves exactly what was sent.
 
-Demo video: <YOUTUBE_LINK>
+Pitch + demo video: <YOUTUBE_LINK>
 
 Built for the #BuildHybridAI hackathon on **Firebase AI Logic hybrid inference**.
 
