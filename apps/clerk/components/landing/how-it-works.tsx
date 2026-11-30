@@ -10,6 +10,13 @@ export function HowItWorks() {
             <span className="font-mono text-xs text-accent-800">{s.n}</span>
             <h3 className="mt-6 text-xl font-normal text-stone-900">{s.title}</h3>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-stone-600">{s.body}</p>
+            <div className="mt-6 flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-4 py-2 font-mono text-xs">
+              <span className="truncate text-stone-500">{s.from}</span>
+              <span aria-hidden className="text-stone-400">
+                →
+              </span>
+              <span className="truncate text-stone-900">{s.to}</span>
+            </div>
           </li>
         ))}
       </ol>
