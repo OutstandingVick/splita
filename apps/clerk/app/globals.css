@@ -94,3 +94,14 @@
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 80%);
 }
+
+/* Sparse crosshair grid behind the hero: long hairlines plus small + marks at intersections. */
+.splita-crosshair {
+  background-image:
+    linear-gradient(to right, #ffffff0f 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff0f 1px, transparent 1px),
+    radial-gradient(circle, #ffffff26 1.2px, transparent 1.5px);
+  background-size: 160px 160px, 160px 160px, 160px 160px;
+  background-position: center top, center top, calc(50% + 80px) 80px;
+  mask-image: radial-gradient(ellipse at 50% 35%, #000 30%, transparent 75%);
+}
