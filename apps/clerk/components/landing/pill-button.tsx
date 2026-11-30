@@ -20,13 +20,19 @@ export function PillButton({
   external?: boolean;
 }) {
   const cls = `${BASE} ${VARIANT[variant]}`;
+  const body = (
+    <>
+      {children}
+      {variant === "primary" && <span aria-hidden>→</span>}
+    </>
+  );
   return external ? (
     <a href={href} target="_blank" rel="noreferrer" className={cls}>
-      {children}
+      {body}
     </a>
   ) : (
     <Link href={href} className={cls}>
-      {children}
+      {body}
     </Link>
   );
 }
