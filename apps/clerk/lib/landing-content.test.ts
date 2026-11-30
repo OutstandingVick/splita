@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAYLOAD, parsePayload } from "./landing-content";
+import { PAYLOAD, parsePayload, standInStats } from "./landing-content";
 
 describe("parsePayload", () => {
   it("separates stand-ins from text", () => {
@@ -20,5 +20,14 @@ describe("parsePayload", () => {
 
   it("round-trips the original text", () => {
     expect(parsePayload(PAYLOAD).map((s) => s.text).join("")).toBe(PAYLOAD);
+  });
+});
+
+describe("standInStats", () => {
+  it("counts repeats once for distinct", () => {
+    expect(standInStats(parsePayload(PAYLOAD))).toEqual({ total: 6, distinct: 5 });
+  });
+  it("is zero for plain text", () => {
+    expect(standInStats(parsePayload("National Industrial Court"))).toEqual({ total: 0, distinct: 0 });
   });
 });

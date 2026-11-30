@@ -64,3 +64,9 @@ export function parsePayload(text: string): Segment[] {
   if (last < text.length) out.push({ kind: "text", text: text.slice(last) });
   return out;
 }
+
+/** Totals shown under the sample payload: every stand-in, and how many different identities they cover. */
+export function standInStats(segments: Segment[]): { total: number; distinct: number } {
+  const names = segments.filter((s) => s.kind === "standin").map((s) => s.text);
+  return { total: names.length, distinct: new Set(names).size };
+}
