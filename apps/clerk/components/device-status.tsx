@@ -67,10 +67,10 @@ export function DeviceStatusProvider({ children }: { children: ReactNode }) {
 }
 
 const TONE: Record<DeviceBadge["tone"], string> = {
-  ready: "border-accent-100 bg-accent-50 text-accent-800",
-  rules: "border-amber-200 bg-amber-50 text-amber-900",
-  offline: "border-stone-300 bg-stone-100 text-stone-700",
-  pending: "border-stone-200 bg-white text-stone-500",
+  ready: "border-accent-600/50 text-accent-800",
+  rules: "border-amber-300/60 text-amber-900",
+  offline: "border-stone-300 text-stone-700",
+  pending: "border-stone-300 text-stone-500",
 };
 
 const DOT: Record<DeviceBadge["tone"], string> = {
