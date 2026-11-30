@@ -19,6 +19,10 @@ export function ClosingCta() {
           </PillButton>
         </div>
       </GlowCard>
+      <footer className="mt-12 flex flex-col justify-between gap-2 font-mono text-xs text-stone-500 sm:flex-row">
+        <span>Firebase AI Logic hybrid inference · Gemini Nano on device · Gemini in the cloud</span>
+        <span>Not legal advice.</span>
+      </footer>
     </section>
   );
 }
