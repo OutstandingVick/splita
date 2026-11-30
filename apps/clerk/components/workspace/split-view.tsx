@@ -105,9 +105,9 @@ export function SplitView(outer: SplitViewProps) {
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <section aria-labelledby="your-view-h" className="min-w-0 rounded-xl border border-stone-200 bg-white">
-        <header className="flex items-center justify-between border-b border-stone-100 px-4 py-2.5">
-          <h3 id="your-view-h" className="text-sm font-semibold">
+      <section aria-labelledby="your-view-h" className="min-w-0 rounded-lg border border-stone-200 bg-white">
+        <header className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5">
+          <h3 id="your-view-h" className="flex items-center gap-2 text-sm font-semibold"><span className="rounded border border-stone-300 px-1.5 font-mono text-[11px] font-normal text-stone-500">on-device</span>
             Your view
           </h3>
           <span className="text-xs text-accent-700">{hovered ? `${hovered} is highlighted` : "Real names · never leaves this device"}</span>
@@ -116,9 +116,9 @@ export function SplitView(outer: SplitViewProps) {
           <LocalPane {...props} />
         </pre>
       </section>
-      <section aria-labelledby="cloud-view-h" className="min-w-0 rounded-xl border border-stone-200 bg-white">
-        <header className="flex items-center justify-between border-b border-stone-100 px-4 py-2.5">
-          <h3 id="cloud-view-h" className="text-sm font-semibold">
+      <section aria-labelledby="cloud-view-h" className="min-w-0 rounded-lg border border-stone-200 bg-white">
+        <header className="flex items-center justify-between border-b border-stone-200 px-4 py-2.5">
+          <h3 id="cloud-view-h" className="flex items-center gap-2 text-sm font-semibold"><span className="rounded border border-stone-300 px-1.5 font-mono text-[11px] font-normal text-stone-500">cloud</span>
             Cloud&apos;s view
           </h3>
           <span className="flex items-center gap-3 text-xs text-stone-500">

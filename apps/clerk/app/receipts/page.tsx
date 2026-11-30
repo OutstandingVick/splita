@@ -41,7 +41,7 @@ function ChainSummary({ checks }: { checks: ChainCheck[] }) {
   const broken = checks.filter((c) => !c.ok);
   const total = checks.reduce((n, c) => n + c.length, 0);
   return (
-    <div className={`rounded-xl border p-4 text-sm ${broken.length ? "border-red-200 bg-red-50 text-red-900" : "border-accent-100 bg-accent-50 text-accent-800"}`}>
+    <div className={`rounded-lg border p-4 text-sm ${broken.length ? "border-red-200 bg-red-50 text-red-900" : "border-accent-100 bg-accent-50 text-accent-800"}`}>
       {broken.length
         ? `${broken.length} of ${checks.length} chains failed verification: ${broken.map((c) => (c.problem ? PROBLEM[c.problem.kind] : "")).join("; ")}.`
         : `✓ All ${total} receipts across ${checks.length} matter${checks.length === 1 ? "" : "s"} verified in this browser: every hash recomputes and every link is unbroken.`}
@@ -83,22 +83,22 @@ export default function ReceiptsPage() {
       </header>
 
       {chains && chains.size > 0 && <ChainSummary checks={[...chains.values()]} />}
-      {!online && <p className="rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-600">You&apos;re offline. Receipts load when you reconnect.</p>}
+      {!online && <p className="rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-600">You&apos;re offline. Receipts load when you reconnect.</p>}
       {error && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
           Couldn&apos;t load receipts: {error}
         </p>
       )}
-      {online && !error && receipts === null && <div className="h-40 animate-pulse rounded-xl bg-stone-100" />}
+      {online && !error && receipts === null && <div className="h-40 animate-pulse rounded-lg bg-stone-100" />}
       {receipts?.length === 0 && (
-        <p className="rounded-xl border border-stone-200 bg-white p-6 text-sm text-stone-600">
+        <p className="rounded-lg border border-stone-200 bg-white p-6 text-sm text-stone-600">
           No receipts yet. <Link href="/workspace" className="font-medium text-accent-700 underline">Ask a question</Link> to create one.
         </p>
       )}
 
       {[...groups].map(([workspaceId, list]) => (
-        <section key={workspaceId} className="rounded-xl border border-stone-200 bg-white">
-          <header className="flex items-center justify-between gap-3 border-b border-stone-100 px-5 py-3">
+        <section key={workspaceId} className="rounded-lg border border-stone-200 bg-white">
+          <header className="flex items-center justify-between gap-3 border-b border-stone-200 px-5 py-3">
             <div>
               <h2 className="text-sm font-semibold">{titles.get(workspaceId) ?? "Matter not on this device"}</h2>
               <p className="font-mono text-xs text-stone-500">{workspaceId}</p>
@@ -120,7 +120,7 @@ export default function ReceiptsPage() {
                   <th className="px-5 py-2 font-medium">Links to</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-stone-200">
                 {list.map((r) => (
                   <tr key={r.id}>
                     <td className="whitespace-nowrap px-5 py-2.5">{new Date(r.timestamp).toLocaleString()}</td>

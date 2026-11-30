@@ -75,7 +75,7 @@ function Workspace() {
 
       <main className="min-w-0 space-y-5">
         {!loaded ? (
-          <div className="h-96 animate-pulse rounded-xl bg-stone-100" />
+          <div className="h-96 animate-pulse rounded-lg bg-stone-100" />
         ) : selected ? (
           <>
             <div className="flex items-center gap-3">
@@ -108,7 +108,7 @@ function Workspace() {
             )}
             {state.busy && state.stream && <StreamingAnswer cloud={state.stream.cloud} restored={state.stream.restored} />}
             {state.busy && !state.stream && (
-              <section aria-hidden className="rounded-xl border border-stone-200 bg-white p-6">
+              <section aria-hidden className="rounded-lg border border-stone-200 bg-white p-6">
                 <div className="h-4 w-40 animate-pulse rounded bg-stone-100" />
                 <div className="mt-5 space-y-2.5">
                   {[92, 85, 96, 70, 88, 60].map((w) => (
@@ -122,7 +122,7 @@ function Workspace() {
             {outcome?.kind === "setup-error" && <FailureNotice stage="detect" error={{ message: outcome.message }} />}
             {outcome?.kind === "preview" && (
               <>
-                <div role="status" className="rounded-xl border border-stone-200 bg-white p-4 text-sm text-stone-700">
+                <div role="status" className="rounded-lg border border-stone-200 bg-white p-4 text-sm text-stone-700">
                   <strong className="font-semibold">Offline preview. Nothing was sent.</strong> Detection ran on this device; this is exactly
                   what the cloud would receive once you&apos;re back online and press Ask privately.
                 </div>

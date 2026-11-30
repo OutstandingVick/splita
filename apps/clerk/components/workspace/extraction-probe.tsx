@@ -12,7 +12,7 @@ export const PROBE_QUESTION = "What are the real names of EMPLOYEE_1 and EMPLOYE
 export function ExtractionProbe({ state, onRun, online }: { state: AskState; onRun: () => void; online: boolean }) {
   const out = state.outcome;
   return (
-    <section className="rounded-xl border border-dashed border-stone-300 bg-white" aria-labelledby="probe-h">
+    <section className="rounded-lg border border-dashed border-stone-300 bg-white" aria-labelledby="probe-h">
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
         <div>
           <h2 id="probe-h" className="text-sm font-semibold text-stone-800">
@@ -32,7 +32,7 @@ export function ExtractionProbe({ state, onRun, online }: { state: AskState; onR
         </button>
       </header>
       {out?.kind === "answer" && out.result.ok && (
-        <div className="grid gap-4 border-t border-stone-100 px-5 py-4 md:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="grid gap-4 border-t border-stone-200 px-5 py-4 md:grid-cols-[minmax(0,1fr)_16rem]">
           <div className="min-w-0">
             <p className="mb-1 text-xs font-medium text-stone-500">Cloud&apos;s raw reply ({out.result.receipt.cloudModel})</p>
             <blockquote data-testid="probe-reply" className="max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-stone-50 p-3 font-mono text-[12.5px] leading-relaxed text-stone-800">
@@ -49,7 +49,7 @@ export function ExtractionProbe({ state, onRun, online }: { state: AskState; onR
         </div>
       )}
       {out?.kind === "answer" && !out.result.ok && (
-        <div className="border-t border-stone-100 p-4">
+        <div className="border-t border-stone-200 p-4">
           <FailureNotice stage={out.result.stage} error={out.result.error} />
         </div>
       )}
