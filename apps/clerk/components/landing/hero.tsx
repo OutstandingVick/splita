@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div aria-hidden className="splita-crosshair absolute inset-0" />
-      <div className="splita-reveal relative mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-28 text-center">
+      <div className="splita-reveal relative mx-auto flex max-w-5xl flex-col items-center px-6 pb-16 pt-16 text-center sm:pb-24 sm:pt-28">
         <p className="flex items-center gap-3 text-sm text-stone-600">
           <span className="font-semibold text-stone-900">splita</span>
           <span aria-hidden className="text-stone-400">
