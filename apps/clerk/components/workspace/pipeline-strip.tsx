@@ -42,13 +42,31 @@ export function PipelineStrip({ progress, matterTitle = "matter" }: { progress: 
     receipt: "sealed · receipt",
   };
   const failed = STEPS.some((s) => progress.steps[s.id].status === "error");
+  const running = STEPS.some((s) => progress.steps[s.id].status === "active");
+  const finished = !failed && progress.steps.receipt.status === "done";
+  const doneCount = STEPS.filter((s) => progress.steps[s.id].status === "done").length;
+  const state = failed ? "Stopped, fail-closed" : finished ? "Sealed" : running ? "Running" : doneCount > 0 ? "Previewed on device" : "Ready";
+  const totalMs = STEPS.reduce((n, s) => n + (progress.steps[s.id].ms ?? 0), 0);
   return (
-    <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white font-mono text-[13px]" aria-label="Pipeline progress">
-      <div className="flex items-center justify-between border-b border-stone-200 px-6 py-3 text-[11px] uppercase tracking-[0.15em] text-stone-500">
-        <span>pipeline</span>
-        {failed && <span className="rounded border border-red-300 px-1.5 text-red-700">fail-closed</span>}
+    <div className="relative overflow-hidden rounded-3xl border border-stone-200 bg-white font-mono text-[13px]" aria-label="Pipeline progress">
+      <div aria-hidden className={`splita-glow splita-glow-soft ${failed ? "splita-glow-warm" : "splita-glow-cool"}`} />
+      <div className="relative flex items-end justify-between gap-4 border-b border-stone-200 px-6 py-5">
+        <div className="space-y-1.5">
+          <p className="text-[11px] uppercase tracking-[0.15em] text-stone-500">Pipeline</p>
+          <p className={`font-sans text-xl font-light tracking-tight ${failed ? "text-red-700" : "text-stone-900"}`}>{state}</p>
+        </div>
+        <div className="flex items-center gap-3">
+          {failed && <span className="rounded-full border border-red-300 px-3 py-1 text-xs text-red-700">fail-closed</span>}
+          <div className="text-right">
+            <p className="font-sans text-2xl font-light tabular-nums tracking-tight text-stone-900">
+              {doneCount}
+              <span className="text-stone-400">/{STEPS.length}</span>
+            </p>
+            <p className="h-4 text-[11px] uppercase tracking-[0.15em] text-stone-500">{totalMs > 0 ? `${totalMs.toLocaleString()} ms` : "stages"}</p>
+          </div>
+        </div>
       </div>
-      <div className="px-6 py-4 leading-6">
+      <div className="relative px-6 py-5 leading-7">
         <p className="truncate text-stone-500">
           $ <span className="text-stone-900">splita ask --matter {slug(matterTitle)}</span>
         </p>
