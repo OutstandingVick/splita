@@ -12,7 +12,7 @@ export function SourceBadge({ source }: { source: Explanation["source"] }) {
   return (
     <span
       data-testid="explain-source"
-      className={`rounded-full px-2 py-0.5 font-mono text-[11px] ${onDevice ? "bg-emerald-600 text-white" : "bg-sky-600 text-white"}`}
+      className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] ${onDevice ? "border-accent-600/50 text-accent-800" : "border-sky-800/60 text-sky-800"}`}
     >
       {onDevice ? "on-device · Gemini Nano" : "cloud · Gemini"}
     </span>
@@ -34,7 +34,7 @@ export function placeholderInline(onPick: (term: string) => void) {
             type="button"
             title="Quick explain this placeholder type"
             onClick={() => onPick(m[0])}
-            className="rounded bg-amber-200 px-0.5 font-mono text-[0.9em] text-amber-950 hover:bg-amber-300"
+            className="rounded-md bg-rules px-1 font-mono text-[0.9em] text-rules-ink ring-rules/50 transition-shadow hover:ring-2"
           >
             {m[0]}
           </button>,

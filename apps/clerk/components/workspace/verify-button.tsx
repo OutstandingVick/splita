@@ -22,7 +22,7 @@ export function VerifyButton({ receipt, payload }: { receipt: Receipt; payload: 
       <span
         role="status"
         data-testid="verify-result"
-        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${ok ? "bg-accent-50 text-accent-800" : "bg-red-50 text-red-800"}`}
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs ${ok ? "border-accent-600/50 text-accent-800" : "border-red-300 text-red-800"}`}
         title="sha256 of the payload in Cloud's view, recomputed in this browser"
       >
         <span aria-hidden>{ok ? "✓" : "✗"}</span>
@@ -35,7 +35,7 @@ export function VerifyButton({ receipt, payload }: { receipt: Receipt; payload: 
       type="button"
       onClick={() => void verify()}
       disabled={check === "checking"}
-      className="rounded-3xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-800 hover:bg-stone-50 disabled:opacity-60"
+      className="rounded-full bg-accent-600 px-5 py-2 text-xs font-medium text-stone-50 hover:bg-accent-800 disabled:opacity-60"
     >
       {check === "checking" ? "Verifying…" : "Verify"}
     </button>
