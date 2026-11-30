@@ -41,3 +41,26 @@ export const STEPS = [
     to: "verified ✓",
   },
 ] as const;
+
+/** What the cloud receives for the demo matter (from the README), stand-ins and all. */
+export const PAYLOAD =
+  "I act for EMPLOYEE_1 (the Employee), who was employed by EMPLOYER_1 as a relationship manager from March 2019. " +
+  "EMPLOYEE_1 was born on DOB_1 and earned a monthly salary of AMOUNT_NGN_MID_1. … " +
+  "Please advise on a claim at the National Industrial Court in CITY_NG_2.";
+
+export type Segment = { kind: "text"; text: string } | { kind: "standin"; text: string };
+
+const STAND_IN = /\b[A-Z]+(?:_[A-Z0-9]+)+\b/g;
+
+/** Splits text into plain runs and stand-ins (EMPLOYEE_1, AMOUNT_NGN_MID_1, …) so the page can highlight them. */
+export function parsePayload(text: string): Segment[] {
+  const out: Segment[] = [];
+  let last = 0;
+  for (const m of text.matchAll(STAND_IN)) {
+    if (m.index > last) out.push({ kind: "text", text: text.slice(last, m.index) });
+    out.push({ kind: "standin", text: m[0] });
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push({ kind: "text", text: text.slice(last) });
+  return out;
+}

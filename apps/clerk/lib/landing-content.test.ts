@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { PAYLOAD, parsePayload } from "./landing-content";
+
+describe("parsePayload", () => {
+  it("separates stand-ins from text", () => {
+    expect(parsePayload("Hi EMPLOYEE_1, from CITY_NG_2.")).toEqual([
+      { kind: "text", text: "Hi " },
+      { kind: "standin", text: "EMPLOYEE_1" },
+      { kind: "text", text: ", from " },
+      { kind: "standin", text: "CITY_NG_2" },
+      { kind: "text", text: "." },
+    ]);
+  });
+
+  it("leaves public terms like courts as text", () => {
+    const standins = parsePayload(PAYLOAD).filter((s) => s.kind === "standin").map((s) => s.text);
+    expect(standins).not.toContain("National");
+    expect(standins).toContain("AMOUNT_NGN_MID_1");
+  });
+
+  it("round-trips the original text", () => {
+    expect(parsePayload(PAYLOAD).map((s) => s.text).join("")).toBe(PAYLOAD);
+  });
+});
