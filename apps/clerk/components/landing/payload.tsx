@@ -1,8 +1,9 @@
 import { GlowCard } from "@/components/landing/glow-card";
 import { Em, Section } from "@/components/landing/section";
-import { PAYLOAD, parsePayload } from "@/lib/landing-content";
+import { PAYLOAD, parsePayload, standInStats } from "@/lib/landing-content";
 
 const segments = parsePayload(PAYLOAD);
+const totals = standInStats(segments);
 
 export function Payload() {
   return (
@@ -25,6 +26,17 @@ export function Payload() {
             ),
           )}
         </p>
+        <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-stone-200 px-6 py-4 font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500 sm:px-8">
+          <span>
+            <span className="text-stone-900">{totals.total}</span> stand-ins
+          </span>
+          <span>
+            <span className="text-stone-900">{totals.distinct}</span> identities
+          </span>
+          <span>
+            <span className="text-stone-900">0</span> real names
+          </span>
+        </div>
       </GlowCard>
     </Section>
   );
