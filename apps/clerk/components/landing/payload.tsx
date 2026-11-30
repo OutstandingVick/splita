@@ -38,6 +38,11 @@ export function Payload() {
           </span>
         </div>
       </GlowCard>
+      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-stone-500">
+        <span className="mr-2 inline-block h-2.5 w-2.5 rounded-sm bg-rules align-middle" />
+        Stand-ins replace people, companies, amounts and places. Courts, agencies and statutes stay visible, because the model
+        needs that public context to reason.
+      </p>
     </Section>
   );
 }
