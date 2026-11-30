@@ -6,7 +6,7 @@ import { DEMO_MATTER_ID } from "@/lib/matters";
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div aria-hidden className="splita-grid absolute inset-0" />
+      <div aria-hidden className="splita-crosshair absolute inset-0" />
       <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-28 text-center">
         <p className="flex items-center gap-3 text-sm text-stone-600">
           <span className="font-semibold text-stone-900">splita</span>
