@@ -63,11 +63,16 @@ export function renderInline(text: string): ReactNode[] {
   return out;
 }
 
-const HEADING_CLASS = ["text-base font-semibold", "text-sm font-semibold", "text-sm font-semibold", "text-sm font-medium"];
+const HEADING_CLASS = [
+  "pt-3 text-2xl font-light tracking-tight text-stone-900",
+  "pt-3 text-xl font-light tracking-tight text-stone-900",
+  "pt-2 text-lg font-light tracking-tight text-stone-900",
+  "pt-1 text-base font-normal text-stone-900",
+];
 
 export function Markdown({ text, inline = renderInline }: { text: string; inline?: (t: string) => ReactNode[] }) {
   return (
-    <div className="space-y-2 text-sm leading-relaxed">
+    <div className="space-y-3 text-[15px] leading-7 text-stone-700">
       {parseBlocks(text).map((b, i) => {
         if (b.kind === "heading") return <p key={i} className={HEADING_CLASS[b.level - 1]}>{inline(b.text)}</p>;
         if (b.kind === "para") return <p key={i}>{inline(b.text)}</p>;
