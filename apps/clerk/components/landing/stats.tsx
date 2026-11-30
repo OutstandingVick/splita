@@ -11,7 +11,7 @@ export function Stats() {
               {s.value}
               {s.unit && <span className="ml-2 text-2xl text-stone-500">{s.unit}</span>}
             </p>
-            <p className="mt-4 text-sm text-stone-500">{s.label}</p>
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">{s.label}</p>
           </div>
         ))}
       </div>
