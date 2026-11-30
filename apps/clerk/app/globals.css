@@ -4,20 +4,62 @@
  * Splita design tokens. One accent (deep teal, "kept on this device"); amber and violet are
  * reserved for detector marks (rules / Gemini Nano) so they always mean the same thing.
  */
+/*
+ * Splita design tokens: dark-first. The stone/neutral scales are inverted (50 = near-black
+ * page, 900 = near-white ink) and `white` is the panel colour, so every existing utility
+ * reads correctly on dark without touching component logic. One warm accent (orange) for
+ * actions and active states; amber = rules and violet = Gemini Nano keep their meaning.
+ */
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --color-accent-50: #effbf8;
-  --color-accent-100: #d6f3ec;
-  --color-accent-600: #0f7b6c;
-  --color-accent-700: #0b6357;
-  --color-accent-800: #0a4f46;
+  --color-white: #121212;
+  --color-black: #000000;
 
-  --color-rules: #fde68a;
-  --color-rules-ink: #78350f;
-  --color-nano: #ddd6fe;
-  --color-nano-ink: #4c1d95;
+  --color-stone-50: #0a0a0a;
+  --color-stone-100: #1a1a1a;
+  --color-stone-200: #262626;
+  --color-stone-300: #363636;
+  --color-stone-400: #737373;
+  --color-stone-500: #9a9a9a;
+  --color-stone-600: #b3b3b3;
+  --color-stone-700: #cfcfcf;
+  --color-stone-800: #e5e5e5;
+  --color-stone-900: #f5f5f5;
+  --color-stone-950: #fafafa;
+  --color-neutral-50: #0a0a0a;
+  --color-neutral-200: #262626;
+  --color-neutral-300: #363636;
+  --color-neutral-500: #9a9a9a;
+  --color-neutral-600: #b3b3b3;
+  --color-neutral-700: #cfcfcf;
+  --color-neutral-900: #f5f5f5;
+
+  --color-accent-50: #23160a;
+  --color-accent-100: #3a230d;
+  --color-accent-600: #ff8a1f;
+  --color-accent-700: #ff8a1f;
+  --color-accent-800: #ffa552;
+
+  --color-red-50: #2a1212;
+  --color-red-200: #5c2323;
+  --color-red-300: #7a2c2c;
+  --color-red-700: #ff8f8f;
+  --color-red-800: #ffa3a3;
+  --color-red-900: #ffc2c2;
+  --color-amber-50: #261d08;
+  --color-amber-900: #fcd977;
+  --color-sky-50: #0b1d2a;
+  --color-sky-800: #8fd0ff;
+  --color-emerald-50: #0b2219;
+  --color-emerald-300: #1f6b4c;
+  --color-violet-300: #6d4fc4;
+
+  --color-rules: #fcd34d;
+  --color-rules-ink: #2b1a03;
+  --color-nano: #c4b5fd;
+  --color-nano-ink: #1e0b4a;
 }
 
 @layer base {
@@ -27,8 +69,9 @@
     border-radius: 4px;
   }
   ::selection {
-    background: var(--color-accent-100);
+    background: #ff8a1f55;
   }
+  html { color-scheme: dark; }
 }
 
 /* Draws the eye to a span (the first Nano-only placeholder) without moving layout. */
@@ -41,4 +84,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .splita-pulse { animation: none; outline: 2px solid rgb(124 58 237); }
+}
+
+/* Faint grid behind the landing hero. */
+.splita-grid {
+  background-image:
+    linear-gradient(to right, #ffffff0d 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff0d 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 80%);
 }

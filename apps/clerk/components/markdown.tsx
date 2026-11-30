@@ -55,7 +55,7 @@ export function renderInline(text: string): ReactNode[] {
   for (const m of text.matchAll(re)) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1] !== undefined) out.push(<strong key={m.index}>{m[1]}</strong>);
-    else if (m[2] !== undefined) out.push(<code key={m.index} className="rounded bg-black/5 px-1">{m[2]}</code>);
+    else if (m[2] !== undefined) out.push(<code key={m.index} className="rounded bg-stone-200 px-1 font-mono">{m[2]}</code>);
     else out.push(<em key={m.index}>{m[3]}</em>);
     last = m.index + m[0].length;
   }
