@@ -1,0 +1,28 @@
+import Link from "next/link";
+import { Em } from "@/components/landing/section";
+import { GITHUB_URL, HERO } from "@/lib/landing-content";
+import { DEMO_MATTER_ID } from "@/lib/matters";
+
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div aria-hidden className="splita-grid absolute inset-0" />
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 pb-24 pt-28 text-center">
+        <h1 className="text-5xl font-light leading-[1.05] tracking-tight text-stone-900 sm:text-7xl">
+          Manual redaction,
+          <br />
+          <Em>automated.</Em>
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">{HERO.sub}</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Link href={`/workspace?matter=${DEMO_MATTER_ID}`} className="rounded-md bg-accent-600 px-5 py-2.5 text-sm font-semibold text-stone-50">
+            Open workspace
+          </Link>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="rounded-md border border-stone-300 px-5 py-2.5 text-sm text-stone-800">
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
