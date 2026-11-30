@@ -70,3 +70,11 @@ export function standInStats(segments: Segment[]): { total: number; distinct: nu
   const names = segments.filter((s) => s.kind === "standin").map((s) => s.text);
   return { total: names.length, distinct: new Set(names).size };
 }
+
+/** Facts about the build, not marketing claims: each one is checkable in the repo or the app. */
+export const STATS = [
+  { value: "0", unit: "", label: "Real names sent to the cloud" },
+  { value: "4", unit: "of 6", label: "Pipeline stages on your device" },
+  { value: "<5", unit: "s", label: "Warm on-device detection" },
+  { value: "330", unit: "", label: "Automated tests" },
+] as const;

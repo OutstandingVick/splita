@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PAYLOAD, parsePayload, standInStats } from "./landing-content";
+import { PAYLOAD, parsePayload, STATS, standInStats } from "./landing-content";
 
 describe("parsePayload", () => {
   it("separates stand-ins from text", () => {
@@ -29,5 +29,12 @@ describe("standInStats", () => {
   });
   it("is zero for plain text", () => {
     expect(standInStats(parsePayload("National Industrial Court"))).toEqual({ total: 0, distinct: 0 });
+  });
+});
+
+describe("STATS", () => {
+  it("has four labelled values for the stat band", () => {
+    expect(STATS).toHaveLength(4);
+    for (const s of STATS) expect(s.value && s.label).toBeTruthy();
   });
 });
