@@ -86,15 +86,6 @@
   .splita-pulse { animation: none; outline: 2px solid rgb(124 58 237); }
 }
 
-/* Faint grid behind the landing hero. */
-.splita-grid {
-  background-image:
-    linear-gradient(to right, #ffffff0d 1px, transparent 1px),
-    linear-gradient(to bottom, #ffffff0d 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 50% 30%, #000 40%, transparent 80%);
-}
-
 /* Sparse crosshair grid behind the hero: long hairlines plus small + marks at intersections. */
 .splita-crosshair {
   background-image:
