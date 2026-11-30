@@ -27,11 +27,11 @@ const PROBLEM: Record<NonNullable<ChainCheck["problem"]>["kind"], string> = {
 function ChainBadge({ check }: { check: ChainCheck | undefined }) {
   if (!check) return <span className="text-xs text-stone-400">Checking chain…</span>;
   return check.ok ? (
-    <span data-testid="chain-ok" className="rounded-full bg-accent-50 px-2.5 py-0.5 text-xs font-medium text-accent-800">
+    <span data-testid="chain-ok" className="rounded border border-accent-600/50 px-2 py-0.5 font-mono text-xs text-accent-800">
       ✓ Unbroken chain
     </span>
   ) : (
-    <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-medium text-red-800" title={check.problem ? PROBLEM[check.problem.kind] : ""}>
+    <span className="rounded border border-red-300 px-2 py-0.5 font-mono text-xs text-red-800" title={check.problem ? PROBLEM[check.problem.kind] : ""}>
       ✗ Chain broken at {check.problem?.receiptId.slice(0, 8)}
     </span>
   );
@@ -109,8 +109,8 @@ export default function ReceiptsPage() {
             </div>
           </header>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs text-stone-500">
+            <table className="w-full text-left font-mono text-[13px]">
+              <thead className="border-b border-stone-200 font-mono text-[11px] uppercase tracking-wide text-stone-500">
                 <tr>
                   <th className="px-5 py-2 font-medium">Time</th>
                   <th className="px-3 py-2 font-medium">Identities</th>
