@@ -1,4 +1,5 @@
 import { PillButton } from "@/components/landing/pill-button";
+import { StatusBadge } from "@/components/device-status";
 import { Em } from "@/components/landing/section";
 import { GITHUB_URL, HERO } from "@/lib/landing-content";
 import { DEMO_MATTER_ID } from "@/lib/matters";
@@ -26,6 +27,9 @@ export function Hero() {
           <PillButton href={GITHUB_URL} variant="ghost" external>
             View on GitHub
           </PillButton>
+        </div>
+        <div className="mt-8">
+          <StatusBadge />
         </div>
       </div>
     </section>
