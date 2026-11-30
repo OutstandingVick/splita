@@ -105,6 +105,9 @@
   opacity: 0.32;
   pointer-events: none;
 }
+.splita-glow-soft {
+  opacity: 0.16;
+}
 .splita-glow-warm {
   background:
     radial-gradient(circle at 25% 35%, #8fbe8e 0, transparent 35%),
