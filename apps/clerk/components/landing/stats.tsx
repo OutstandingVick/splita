@@ -1,0 +1,20 @@
+import { Em, Section } from "@/components/landing/section";
+import { STATS } from "@/lib/landing-content";
+
+export function Stats() {
+  return (
+    <Section id="proof" eyebrow="By the numbers" title={<>Cloud answers. <Em>Zero names.</Em></>}>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+        {STATS.map((s) => (
+          <div key={s.label} className="p-8">
+            <p className="text-6xl font-light tabular-nums tracking-tight text-stone-900">
+              {s.value}
+              {s.unit && <span className="ml-2 text-2xl text-stone-500">{s.unit}</span>}
+            </p>
+            <p className="mt-4 text-sm text-stone-500">{s.label}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}

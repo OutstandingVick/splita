@@ -1,10 +1,12 @@
 import { Hero } from "@/components/landing/hero";
+import { Stats } from "@/components/landing/stats";
 import { STEPS } from "@/lib/landing-content";
 
 export default function Landing() {
   return (
     <main>
       <Hero />
+      <Stats />
 
       <ol className="mx-auto grid max-w-6xl gap-px overflow-hidden border-x border-stone-200 bg-stone-200 md:grid-cols-2 lg:grid-cols-4" aria-label="How identity-split inference works">
         {STEPS.map((s) => (
