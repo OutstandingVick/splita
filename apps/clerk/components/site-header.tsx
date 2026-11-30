@@ -12,9 +12,14 @@ const NAV = [
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-stone-900">
-      <span aria-hidden className="grid h-7 w-7 place-items-center rounded-md bg-accent-700 font-mono text-xs text-white">
-        S/
-      </span>
+      <svg aria-hidden viewBox="0 0 512 512" className="h-7 w-7 rounded-md ring-1 ring-stone-300">
+        <rect width="512" height="512" rx="112" fill="#000" />
+        <g fill="none" stroke="#fff" strokeWidth="48">
+          <path d="M171 151 A50 50 0 1 0 128 226 A50 50 0 1 1 85 301" />
+          <path d="M213 102 V410" />
+          <circle cx="313" cy="226" r="100" />
+        </g>
+      </svg>
       Splita
     </Link>
   );
