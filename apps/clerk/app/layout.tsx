@@ -5,7 +5,7 @@ import { DeviceStatusProvider, StatusBadge } from "@/components/device-status";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const inter = Inter({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-inter" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono" });
 
 export const metadata: Metadata = {
