@@ -47,6 +47,17 @@ National Industrial Court in CITY_NG_2.
 
 Courts, agencies and statutes ("National Industrial Court", "CBN", "NDPA 2023") stay visible, because they are public context the model needs. Amounts keep their size bucket (`AMOUNT_NGN_SMALL`, `_MID`, `_LARGE`) so the reasoning stays meaningful.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Landing page](docs/screenshots/landing.jpg) | ![Workspace with the demo matter](docs/screenshots/workspace.jpg) |
+| **Landing.** Manual redaction, automated. | **Workspace.** The demo matter, ready to ask. |
+| ![Pipeline log mid-run](docs/screenshots/pipeline-running.jpg) | ![Split view: your view and the cloud's view](docs/screenshots/split-view.jpg) |
+| **Pipeline log.** On-device stages done, the cloud call streaming. | **Split view.** Real names stay on the left; the cloud only sees stand-ins. |
+| ![Fail-closed stop](docs/screenshots/fail-closed.jpg) | |
+| **Fail-closed.** When the cloud fails, nothing is restored and no real value has left the device. | |
+
 ## Who it's for
 
 - **Primary:** Nigerian lawyers and legal clerks reviewing letters, contracts and statements. They get cloud-quality legal analysis (legal basis, amounts, next steps, what to confirm with a lawyer) without disclosing client identities.
