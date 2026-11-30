@@ -57,7 +57,7 @@ function ChainSummary({ checks }: { checks: ChainCheck[] }) {
           </div>
         ))}
       </div>
-      <p className={`border-t border-stone-200 px-8 py-4 text-sm ${broken.length ? "text-red-800" : "text-accent-800"}`}>
+      <p className={`border-t border-stone-200 px-5 sm:px-8 py-4 text-sm ${broken.length ? "text-red-800" : "text-accent-800"}`}>
         {broken.length
           ? `${broken.length} of ${checks.length} chains failed verification: ${broken.map((c) => (c.problem ? PROBLEM[c.problem.kind] : "")).join("; ")}.`
           : `✓ All ${total} receipts across ${checks.length} matter${checks.length === 1 ? "" : "s"} verified in this browser: every hash recomputes and every link is unbroken.`}
@@ -103,9 +103,9 @@ export default function ReceiptsPage() {
       </header>
 
       {chains && chains.size > 0 && <ChainSummary checks={[...chains.values()]} />}
-      {!online && <p className="rounded-3xl border border-stone-200 bg-white px-6 py-4 text-sm text-stone-600">You&apos;re offline. Receipts load when you reconnect.</p>}
+      {!online && <p className="rounded-3xl border border-stone-200 bg-white px-5 sm:px-6 py-4 text-sm text-stone-600">You&apos;re offline. Receipts load when you reconnect.</p>}
       {error && (
-        <p role="alert" className="rounded-3xl border border-red-200 bg-red-50 px-6 py-4 text-sm text-red-800">
+        <p role="alert" className="rounded-3xl border border-red-200 bg-red-50 px-5 sm:px-6 py-4 text-sm text-red-800">
           Couldn&apos;t load receipts: {error}
         </p>
       )}
@@ -118,7 +118,7 @@ export default function ReceiptsPage() {
 
       {[...groups].map(([workspaceId, list]) => (
         <section key={workspaceId} className="overflow-hidden rounded-3xl border border-stone-200 bg-white">
-          <header className="flex items-center justify-between gap-3 border-b border-stone-200 px-6 py-5">
+          <header className="flex items-center justify-between gap-3 border-b border-stone-200 px-5 sm:px-6 py-5">
             <div>
               <h2 className="text-xl font-light tracking-tight text-stone-900">{titles.get(workspaceId) ?? "Matter not on this device"}</h2>
               <p className="font-mono text-xs text-stone-500">{workspaceId}</p>
@@ -132,18 +132,18 @@ export default function ReceiptsPage() {
             <table className="w-full text-left font-mono text-[13px]">
               <thead className="border-b border-stone-200 font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">
                 <tr>
-                  <th className="px-6 py-3 font-normal">Time</th>
+                  <th className="px-5 sm:px-6 py-3 font-normal">Time</th>
                   <th className="px-3 py-3 font-normal">Identities</th>
                   <th className="px-3 py-3 font-normal">Detectors</th>
                   <th className="px-3 py-3 font-normal">Cloud</th>
                   <th className="px-3 py-3 font-normal">Payload</th>
-                  <th className="px-6 py-3 font-normal">Links to</th>
+                  <th className="px-5 sm:px-6 py-3 font-normal">Links to</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-stone-200">
                 {list.map((r) => (
                   <tr key={r.id} className="transition-colors hover:bg-stone-100">
-                    <td className="whitespace-nowrap px-6 py-3.5">{new Date(r.timestamp).toLocaleString()}</td>
+                    <td className="whitespace-nowrap px-5 sm:px-6 py-3.5">{new Date(r.timestamp).toLocaleString()}</td>
                     <td className="px-3 py-3.5">{Object.values(r.entityCounts).reduce((a, b) => a + (b ?? 0), 0)}</td>
                     <td className="px-3 py-3.5">{r.detectorSources.join(" + ")}</td>
                     <td className="whitespace-nowrap px-3 py-3.5 font-mono text-xs">
@@ -153,7 +153,7 @@ export default function ReceiptsPage() {
                     <td className="px-3 py-3.5 font-mono text-xs" title={r.payloadHash}>
                       {short(r.payloadHash)}
                     </td>
-                    <td className="px-6 py-3.5 font-mono text-xs text-stone-500" title={r.prevReceiptHash ?? "first receipt"}>
+                    <td className="px-5 sm:px-6 py-3.5 font-mono text-xs text-stone-500" title={r.prevReceiptHash ?? "first receipt"}>
                       {r.prevReceiptHash ? short(r.prevReceiptHash) : "genesis"}
                     </td>
                   </tr>

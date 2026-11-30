@@ -107,20 +107,20 @@ export function SplitView(outer: SplitViewProps) {
     <div className="grid gap-4 md:grid-cols-2">
       <section aria-labelledby="your-view-h" className="relative min-w-0 overflow-hidden rounded-3xl border border-stone-200 bg-white">
         <div aria-hidden className="splita-glow splita-glow-warm splita-glow-soft" />
-        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-6 py-5">
+        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-5 sm:px-6 py-5">
           <h3 id="your-view-h" className="flex flex-col gap-1.5">
             <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">on-device</span>
             <span className="text-xl font-light tracking-tight text-stone-900">Your view</span>
           </h3>
           <span className="rounded-full border border-accent-600/50 px-3 py-1 text-xs text-accent-800">{hovered ? `${hovered} is highlighted` : "Real names · never leaves this device"}</span>
         </header>
-        <pre ref={localRef} className="relative max-h-[28rem] overflow-auto whitespace-pre-wrap px-6 py-5 font-mono text-[12.5px] leading-relaxed text-stone-700">
+        <pre ref={localRef} className="relative max-h-[28rem] overflow-auto whitespace-pre-wrap px-5 sm:px-6 py-5 font-mono text-[12.5px] leading-relaxed text-stone-700">
           <LocalPane {...props} />
         </pre>
       </section>
       <section aria-labelledby="cloud-view-h" className="relative min-w-0 overflow-hidden rounded-3xl border border-stone-200 bg-white">
         <div aria-hidden className="splita-glow splita-glow-cool splita-glow-soft" />
-        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-6 py-5">
+        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-5 sm:px-6 py-5">
           <h3 id="cloud-view-h" className="flex flex-col gap-1.5">
             <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">cloud</span>
             <span className="text-xl font-light tracking-tight text-stone-900">Cloud&apos;s view</span>
@@ -134,7 +134,7 @@ export function SplitView(outer: SplitViewProps) {
             </span>
           </span>
         </header>
-        <pre ref={cloudRef} data-testid="cloud-payload" className="relative max-h-[28rem] overflow-auto whitespace-pre-wrap px-6 py-5 font-mono text-[12.5px] leading-relaxed text-stone-700">
+        <pre ref={cloudRef} data-testid="cloud-payload" className="relative max-h-[28rem] overflow-auto whitespace-pre-wrap px-5 sm:px-6 py-5 font-mono text-[12.5px] leading-relaxed text-stone-700">
           <CloudPane {...props} />
         </pre>
       </section>

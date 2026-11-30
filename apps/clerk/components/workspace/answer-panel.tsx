@@ -22,7 +22,7 @@ function termInline(onPick: (term: string) => void) {
             type="button"
             onClick={() => onPick(t.text)}
             title="Quick explain"
-            className="underline decoration-accent-600/50 decoration-dotted underline-offset-4 hover:bg-accent-50"
+            className="rounded-md underline decoration-accent-600/60 decoration-dotted underline-offset-[5px] transition-colors hover:bg-accent-50 hover:text-accent-800 hover:decoration-solid"
           >
             {t.text}
           </button>,
@@ -52,7 +52,7 @@ export function AnswerPanel({ matterId, answer }: { matterId: string; answer: st
   return (
     <section className="relative overflow-hidden rounded-3xl border border-stone-200 bg-white" aria-labelledby="answer-h">
       <div aria-hidden className="splita-glow splita-glow-warm splita-glow-soft" />
-      <div className="relative flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 px-8 py-6">
+      <div className="relative flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 px-5 sm:px-8 py-6">
         <h2 id="answer-h" className="flex flex-col gap-1.5">
           <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-accent-800">Restored on this device</span>
           <span className="text-3xl font-light tracking-tight text-stone-900">Answer</span>
@@ -61,13 +61,13 @@ export function AnswerPanel({ matterId, answer }: { matterId: string; answer: st
           Explain selection
         </button>
       </div>
-      <div ref={boxRef} className="relative px-8 py-7 text-[15px] leading-7">
+      <div ref={boxRef} className="relative px-5 sm:px-8 py-7 text-[15px] leading-7">
         <Markdown text={answer} inline={termInline(explain.pick)} />
       </div>
-      <p className="relative border-t border-stone-200 px-8 py-3 font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500" data-testid="legal-disclaimer">
+      <p className="relative border-t border-stone-200 px-5 sm:px-8 py-3 font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500" data-testid="legal-disclaimer">
         AI assistance, not legal advice. Confirm with a qualified lawyer.
       </p>
-      <div className="relative min-h-16 border-t border-stone-200 bg-stone-50/60 px-8 py-4 text-sm" aria-live="polite">
+      <div className="relative min-h-16 border-t border-stone-200 bg-stone-50/60 px-5 sm:px-8 py-4 text-sm" aria-live="polite">
         {st.status === "idle" && (
           <p className="text-xs text-stone-500">
             Click an underlined legal term, or select one, for a quick explanation. It runs on Gemini Nano when available (Firebase AI Logic

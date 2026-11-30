@@ -50,7 +50,7 @@ export function PipelineStrip({ progress, matterTitle = "matter" }: { progress: 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-stone-200 bg-white font-mono text-[13px]" aria-label="Pipeline progress">
       <div aria-hidden className={`splita-glow splita-glow-soft ${failed ? "splita-glow-warm" : "splita-glow-cool"}`} />
-      <div className="relative flex items-end justify-between gap-4 border-b border-stone-200 px-6 py-5">
+      <div className="relative flex items-end justify-between gap-4 border-b border-stone-200 px-5 sm:px-6 py-5">
         <div className="space-y-1.5">
           <p className="text-[11px] uppercase tracking-[0.15em] text-stone-500">Pipeline</p>
           <p className={`font-sans text-xl font-light tracking-tight ${failed ? "text-red-700" : "text-stone-900"}`}>{state}</p>
@@ -66,7 +66,7 @@ export function PipelineStrip({ progress, matterTitle = "matter" }: { progress: 
           </div>
         </div>
       </div>
-      <div className="relative px-6 py-5 leading-7">
+      <div className="relative px-5 sm:px-6 py-5 leading-7">
         <p className="truncate text-stone-500">
           $ <span className="text-stone-900">splita ask --matter {slug(matterTitle)}</span>
         </p>
@@ -88,7 +88,7 @@ export function PipelineStrip({ progress, matterTitle = "matter" }: { progress: 
             return (
               <li
                 key={s.id}
-                className="grid grid-cols-[1.25rem_8.5rem_minmax(0,1fr)_auto] gap-x-2 whitespace-nowrap"
+                className="grid grid-cols-[1rem_6.5rem_minmax(0,1fr)_auto] gap-x-2 sm:grid-cols-[1.25rem_8.5rem_minmax(0,1fr)_auto] whitespace-nowrap"
                 title={s.hint}
                 aria-current={st.status === "active" ? "step" : undefined}
               >

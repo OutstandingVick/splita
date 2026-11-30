@@ -37,7 +37,7 @@ export function ReceiptCard({ receipt, mode, verify }: { receipt: Receipt; mode:
   return (
     <section aria-labelledby="receipt-h" className="relative overflow-hidden rounded-3xl border border-stone-200 bg-white">
       <div aria-hidden className="splita-glow splita-glow-cool splita-glow-soft" />
-      <header className="relative flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 px-6 py-6">
+      <header className="relative flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 px-5 sm:px-6 py-6">
         <div className="space-y-2">
           <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-accent-800">sealed · receipt</p>
           <h2 id="receipt-h" className="text-3xl font-light tracking-tight text-stone-900">
@@ -51,7 +51,7 @@ export function ReceiptCard({ receipt, mode, verify }: { receipt: Receipt; mode:
       </header>
       <div className="relative grid divide-stone-200 border-b border-stone-200 sm:grid-cols-3 sm:divide-x">
         {stats.map((s) => (
-          <div key={s.label} className="px-6 py-6">
+          <div key={s.label} className="px-5 sm:px-6 py-6">
             <p className="text-4xl font-light tabular-nums tracking-tight text-stone-900">{s.value}</p>
             <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">{s.label}</p>
           </div>

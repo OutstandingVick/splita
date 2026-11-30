@@ -29,9 +29,9 @@ function NanoChip({ count, onShow }: { count: number; onShow: () => void }) {
       type="button"
       onClick={onShow}
       data-testid="nano-chip"
-      className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-nano px-3 py-1 text-xs font-medium text-nano-ink hover:border-violet-300"
+      className="inline-flex items-center gap-2.5 rounded-full border border-violet-300 px-4 py-2 text-sm text-stone-800 transition-colors hover:border-nano hover:text-stone-900"
     >
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-violet-600" />
+      <span aria-hidden className="h-2 w-2 rounded-full bg-nano" />
       Gemini Nano caught {count} {count === 1 ? "identity" : "identities"} rules missed
       <span aria-hidden>→</span>
     </button>
@@ -68,7 +68,7 @@ function Workspace() {
   }
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:gap-8 sm:px-6 sm:py-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="lg:sticky lg:top-28 lg:h-[calc(100vh-8.5rem)]">
         <MatterList matters={matters} selectedId={selected?.id ?? null} onSelect={select} onCreate={create} />
       </aside>
@@ -83,12 +83,12 @@ function Workspace() {
                 aria-label="Matter name"
                 value={selected.title}
                 onChange={(e) => update(selected.id, { title: e.target.value })}
-                className="min-w-0 flex-1 bg-transparent text-4xl font-light tracking-tight text-stone-900 outline-none focus-visible:outline-2"
+                className="min-w-0 flex-1 rounded-2xl bg-transparent px-2 py-1 -ml-2 text-3xl font-light sm:text-4xl tracking-tight text-stone-900 outline-none transition-colors hover:bg-stone-100 focus:bg-stone-100 focus-visible:outline-2"
               />
               <button
                 type="button"
                 onClick={() => void discard(selected.id)}
-                className="shrink-0 rounded-full border border-stone-300 px-3 py-1.5 text-xs text-stone-500 hover:bg-stone-100 hover:text-stone-800"
+                className="shrink-0 rounded-full border border-stone-300 px-4 py-2 text-xs font-medium text-stone-700 hover:border-stone-500 hover:text-stone-900"
               >
                 {selected.id === DEMO_MATTER_ID ? "Reset demo" : "Delete matter"}
               </button>
@@ -108,23 +108,28 @@ function Workspace() {
             )}
             {state.busy && state.stream && <StreamingAnswer cloud={state.stream.cloud} restored={state.stream.restored} />}
             {state.busy && !state.stream && (
-              <section aria-hidden className="rounded-3xl border border-stone-200 bg-white p-6">
-                <div className="h-4 w-40 animate-pulse rounded bg-stone-100" />
-                <div className="mt-5 space-y-2.5">
+              <section aria-hidden className="relative overflow-hidden rounded-3xl border border-stone-200 bg-white px-5 sm:px-8 py-7">
+                <div aria-hidden className="splita-glow splita-glow-warm splita-glow-soft" />
+                <p className="relative font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">Waiting for the cloud</p>
+                <div className="relative mt-3 h-7 w-48 animate-pulse rounded-full bg-stone-100" />
+                <div className="relative mt-6 space-y-3">
                   {[92, 85, 96, 70, 88, 60].map((w) => (
-                    <div key={w} className="h-3 animate-pulse rounded bg-stone-100" style={{ width: `${w}%` }} />
+                    <div key={w} className="h-3 animate-pulse rounded-full bg-stone-100" style={{ width: `${w}%` }} />
                   ))}
                 </div>
-                <p className="mt-6 text-xs text-stone-500">The cloud only sees stand-ins. Real values are restored here when the answer arrives.</p>
+                <p className="relative mt-7 text-xs text-stone-500">The cloud only sees stand-ins. Real values are restored here when the answer arrives.</p>
               </section>
             )}
             {outcome?.kind === "answer" && !outcome.result.ok && <FailureNotice stage={outcome.result.stage} error={outcome.result.error} />}
             {outcome?.kind === "setup-error" && <FailureNotice stage="detect" error={{ message: outcome.message }} />}
             {outcome?.kind === "preview" && (
               <>
-                <div role="status" className="rounded-3xl border border-stone-200 bg-white px-6 py-4 text-sm text-stone-700">
-                  <strong className="font-semibold">Offline preview. Nothing was sent.</strong> Detection ran on this device; this is exactly
-                  what the cloud would receive once you&apos;re back online and press Ask privately.
+                <div role="status" className="flex flex-wrap items-center gap-4 rounded-3xl border border-stone-200 bg-white px-5 sm:px-8 py-5">
+                  <span className="rounded-full border border-accent-600/50 px-3 py-1 font-mono text-xs text-accent-800">offline preview</span>
+                  <p className="min-w-0 flex-1 text-sm text-stone-600">
+                    <span className="text-stone-900">Nothing was sent.</span> Detection ran on this device; this is exactly what the cloud would
+                    receive once you&apos;re back online and press Ask privately.
+                  </p>
                 </div>
                 <SplitView
                   localText={outcome.preview.localView.text}
@@ -141,14 +146,14 @@ function Workspace() {
                   setFocusNano((n) => n + 1);
                 }} />}
                 <AnswerPanel matterId={selected.id} answer={outcome.result.answer} />
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <h2 className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">What left this device</h2>
                   <button
                     type="button"
                     role="switch"
                     aria-checked={showCloud}
                     onClick={() => setShowCloud((v) => !v)}
-                    className="flex items-center gap-2 rounded-full text-sm text-stone-700"
+                    className="flex items-center gap-3 rounded-full border border-stone-300 py-1.5 pl-2 pr-4 text-sm text-stone-800 hover:border-stone-500"
                   >
                     <span aria-hidden className={`relative inline-block h-5 w-9 shrink-0 rounded-full transition-colors ${showCloud ? "bg-accent-600" : "bg-stone-300"}`}>
                       <span className={`absolute left-0 top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${showCloud ? "translate-x-4" : "translate-x-0.5"}`} />

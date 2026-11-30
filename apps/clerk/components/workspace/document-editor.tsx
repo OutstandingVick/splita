@@ -79,7 +79,7 @@ export function DocumentEditor({
     <div className="space-y-3">
       <section className="relative overflow-hidden rounded-3xl border border-stone-200 bg-white">
         <div aria-hidden className="splita-glow splita-glow-cool splita-glow-soft" />
-        <div className="relative flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 px-8 py-6">
+        <div className="relative flex flex-wrap items-end justify-between gap-4 border-b border-stone-200 px-5 sm:px-8 py-6">
           <div className="space-y-1.5">
             <label htmlFor={docId} className="block font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">
               Document
@@ -101,7 +101,7 @@ export function DocumentEditor({
         {(fileError || fileNote) && (
           <p
             role={fileError ? "alert" : "status"}
-            className={`relative border-b border-stone-200 px-8 py-3 font-mono text-xs ${fileError ? "text-amber-900" : "text-accent-800"}`}
+            className={`relative border-b border-stone-200 px-5 sm:px-8 py-3 font-mono text-xs ${fileError ? "text-amber-900" : "text-accent-800"}`}
           >
             {fileError ?? fileNote}
           </p>
@@ -112,7 +112,7 @@ export function DocumentEditor({
           onChange={(e) => onDocument(e.target.value)}
           placeholder="Paste a letter, contract or statement. Identities are detected on this device before anything is sent."
           spellCheck={false}
-          className="relative block h-72 w-full resize-y bg-transparent px-8 py-6 font-mono text-[13px] leading-relaxed text-stone-800 outline-none placeholder:font-sans placeholder:text-stone-400"
+          className="relative block h-72 w-full resize-y bg-transparent px-5 sm:px-8 py-6 font-mono text-[13px] leading-relaxed text-stone-800 outline-none placeholder:font-sans placeholder:text-stone-400"
         />
       </section>
 
@@ -134,7 +134,7 @@ export function DocumentEditor({
           type="button"
           onClick={onAsk}
           disabled={!canAsk}
-          className={`shrink-0 whitespace-nowrap rounded-full px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:bg-stone-300 ${online ? "bg-accent-600 text-stone-50 hover:bg-accent-800" : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50"}`}
+          className={`shrink-0 whitespace-nowrap rounded-full px-5 sm:px-6 py-3 text-sm font-medium disabled:cursor-not-allowed disabled:bg-stone-300 ${online ? "bg-accent-600 text-stone-50 hover:bg-accent-800" : "border border-stone-300 bg-white text-stone-800 hover:bg-stone-50"}`}
         >
           {busy ? "Working…" : online ? "Ask privately" : "Preview on device"}
           {online && !busy && <span aria-hidden> →</span>}

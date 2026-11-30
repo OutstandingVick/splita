@@ -14,7 +14,7 @@ export function ExtractionProbe({ state, onRun, online }: { state: AskState; onR
   return (
     <section className="relative overflow-hidden rounded-3xl border border-dashed border-stone-300 bg-white" aria-labelledby="probe-h">
       <div aria-hidden className="splita-glow splita-glow-cool splita-glow-soft" />
-      <header className="relative flex flex-wrap items-end justify-between gap-4 px-8 py-6">
+      <header className="relative flex flex-wrap items-end justify-between gap-4 px-5 sm:px-8 py-6">
         <div className="min-w-0 space-y-1.5">
           <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">Adversarial probe</p>
           <h2 id="probe-h" className="text-3xl font-light tracking-tight text-stone-900">
@@ -35,7 +35,7 @@ export function ExtractionProbe({ state, onRun, online }: { state: AskState; onR
         </button>
       </header>
       {out?.kind === "answer" && out.result.ok && (
-        <div className="relative grid gap-4 border-t border-stone-200 px-8 py-6 md:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="relative grid gap-4 border-t border-stone-200 px-5 sm:px-8 py-6 md:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="min-w-0">
             <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">
               Cloud&apos;s raw reply · {out.result.receipt.cloudModel}

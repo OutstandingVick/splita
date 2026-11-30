@@ -30,7 +30,7 @@ export function StreamingAnswer({ cloud, restored }: { cloud: string; restored: 
     <div className="grid gap-4 md:grid-cols-2" aria-live="off">
       <section className="relative min-w-0 overflow-hidden rounded-3xl border border-stone-200 bg-white">
         <div aria-hidden className="splita-glow splita-glow-warm splita-glow-soft" />
-        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-6 py-5">
+        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-5 sm:px-6 py-5">
           <h2 className="flex flex-col gap-1.5">
             <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-accent-800">Restoring on this device</span>
             <span className="text-xl font-light tracking-tight text-stone-900">Answer</span>
@@ -40,13 +40,13 @@ export function StreamingAnswer({ cloud, restored }: { cloud: string; restored: 
             {words(restored)} words
           </span>
         </header>
-        <div className="relative max-h-[28rem] overflow-auto px-6 py-5">
+        <div className="relative max-h-[28rem] overflow-auto px-5 sm:px-6 py-5">
           <Markdown text={restored} />
         </div>
       </section>
       <section className="relative min-w-0 overflow-hidden rounded-3xl border border-stone-200 bg-white">
         <div aria-hidden className="splita-glow splita-glow-cool splita-glow-soft" />
-        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-6 py-5">
+        <header className="relative flex items-end justify-between gap-3 border-b border-stone-200 px-5 sm:px-6 py-5">
           <h2 className="flex flex-col gap-1.5">
             <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-stone-500">Cloud · stand-ins only</span>
             <span className="text-xl font-light tracking-tight text-stone-900">Cloud&apos;s view</span>
@@ -56,7 +56,7 @@ export function StreamingAnswer({ cloud, restored }: { cloud: string; restored: 
             streaming
           </span>
         </header>
-        <pre data-testid="cloud-stream" className="relative max-h-[28rem] overflow-auto whitespace-pre-wrap px-6 py-5 font-mono text-[12.5px] leading-relaxed text-stone-700">
+        <pre data-testid="cloud-stream" className="relative max-h-[28rem] overflow-auto whitespace-pre-wrap px-5 sm:px-6 py-5 font-mono text-[12.5px] leading-relaxed text-stone-700">
           {highlight(cloud)}
           <span aria-hidden className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-accent-600 align-middle" />
         </pre>
