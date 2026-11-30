@@ -126,3 +126,4 @@
 @media (prefers-reduced-motion: reduce) {
   .splita-reveal { animation: none; }
 }
+html { scroll-padding-top: 6rem; }

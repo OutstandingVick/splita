@@ -69,7 +69,7 @@ function Workspace() {
 
   return (
     <div className="mx-auto grid max-w-7xl gap-6 px-6 py-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
-      <aside className="lg:sticky lg:top-20 lg:h-[calc(100vh-6.5rem)]">
+      <aside className="lg:sticky lg:top-28 lg:h-[calc(100vh-8.5rem)]">
         <MatterList matters={matters} selectedId={selected?.id ?? null} onSelect={select} onCreate={create} />
       </aside>
 
