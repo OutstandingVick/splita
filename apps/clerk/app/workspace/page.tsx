@@ -102,7 +102,7 @@ function Workspace() {
               busy={state.busy}
               online={online}
             />
-            <PipelineStrip progress={state.progress} />
+            <PipelineStrip progress={state.progress} matterTitle={selected.title} />
             {outcome?.kind === "answer" && outcome.result.ok && (
               <HybridLine mode={outcome.result.mode} inferenceSource={outcome.result.receipt.inferenceSource} cloudModel={outcome.result.receipt.cloudModel} />
             )}

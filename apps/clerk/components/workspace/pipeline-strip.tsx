@@ -1,68 +1,96 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cloudInline, cloudStatusText, type Progress, STEPS, type StepStatus } from "@/lib/pipeline-progress";
+import { useDeviceStatus } from "@/components/device-status";
+import { cloudInline, cloudStatusText, type Progress, type StepId, STEPS, type StepStatus } from "@/lib/pipeline-progress";
 
-const DOT: Record<StepStatus, string> = {
-  pending: "border-stone-300 bg-white",
-  active: "border-accent-600 bg-accent-600 animate-pulse",
-  done: "border-accent-600 bg-accent-600",
-  error: "border-red-600 bg-red-600",
-  skipped: "border-stone-200 bg-stone-100",
+const MARK: Record<StepStatus, { ch: string; cls: string }> = {
+  pending: { ch: "·", cls: "text-stone-400" },
+  active: { ch: "…", cls: "text-accent-800 animate-pulse" },
+  done: { ch: "✓", cls: "text-accent-800" },
+  error: { ch: "✗", cls: "text-red-700" },
+  skipped: { ch: "–", cls: "text-stone-300" },
 };
 
 const LABEL: Record<StepStatus, string> = {
   pending: "text-stone-400",
   active: "text-stone-900",
-  done: "text-stone-700",
+  done: "text-stone-800",
   error: "text-red-700",
   skipped: "text-stone-300",
 };
 
-/** Fixed-height strip: it never changes size while the pipeline runs, so nothing below jumps. */
-export function PipelineStrip({ progress }: { progress: Progress }) {
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "matter";
+
+/** Terminal-style log of the run. Fixed height (one row per step), so nothing below jumps. */
+export function PipelineStrip({ progress, matterTitle = "matter" }: { progress: Progress; matterTitle?: string }) {
   const cloudActive = progress.steps.reason.status === "active";
   const cloud = cloudActive ? cloudStatusText(progress.cloud, progress.primaryModel) : null;
+  const { badge } = useDeviceStatus();
   const [now, setNow] = useState(() => performance.now());
   useEffect(() => {
     if (!cloudActive) return;
     const t = setInterval(() => setNow(performance.now()), 250);
     return () => clearInterval(t);
   }, [cloudActive]);
+  const where: Record<StepId, string> = {
+    detect: badge.tone === "ready" ? "rules + gemini-nano" : "rules",
+    pseudonymize: "on-device",
+    verify: "leak guard",
+    reason: progress.cloud?.model ?? progress.primaryModel ?? "cloud",
+    restore: "on-device",
+    receipt: "sealed · receipt",
+  };
+  const failed = STEPS.some((s) => progress.steps[s.id].status === "error");
   return (
-    <div className="rounded-xl border border-stone-200 bg-white px-4 py-3" aria-label="Pipeline progress">
-      <ol className="grid grid-cols-6 gap-2">
-        {STEPS.map((s, i) => {
-          const st = progress.steps[s.id];
-          return (
-            <li key={s.id} className="relative" title={s.hint} aria-current={st.status === "active" ? "step" : undefined}>
-              {i < STEPS.length - 1 && (
-                <span
-                  aria-hidden
-                  className={`absolute left-5 right-0 top-[6px] h-0.5 rounded-full transition-colors ${st.status === "done" ? "bg-accent-600" : "bg-stone-200"}`}
-                />
-              )}
-              <span aria-hidden className={`relative z-10 block h-3.5 w-3.5 rounded-full border-2 transition-colors ${DOT[st.status]}`} />
-              <span className={`mt-2 block text-xs font-medium ${LABEL[st.status]}`}>{s.label}</span>
-              <span className="block h-4 truncate font-mono text-[11px] tabular-nums text-stone-500" data-testid={`step-${s.id}-meta`}>
-                {st.status === "done" && st.ms !== undefined
-                  ? `${st.ms.toLocaleString()} ms`
-                  : st.status === "active"
-                    ? s.id === "reason"
-                      ? cloudInline(progress, now)
-                      : "running"
-                    : st.status === "error"
-                      ? "stopped"
-                      : ""}
-              </span>
-              <span className="sr-only">{`${s.label}: ${st.status}`}</span>
-            </li>
-          );
-        })}
-      </ol>
-      <p className="mt-2 h-4 text-xs text-stone-500" aria-live="polite" data-testid="cloud-status">
-        {cloud}
-      </p>
+    <div className="overflow-hidden rounded-lg border border-stone-200 bg-white font-mono text-[13px]" aria-label="Pipeline progress">
+      <div className="flex items-center justify-between border-b border-stone-200 px-4 py-2 text-xs text-stone-500">
+        <span>pipeline</span>
+        {failed && <span className="rounded border border-red-300 px-1.5 text-red-700">fail-closed</span>}
+      </div>
+      <div className="px-4 py-3 leading-6">
+        <p className="truncate text-stone-500">
+          $ <span className="text-stone-900">splita ask --matter {slug(matterTitle)}</span>
+        </p>
+        <ol>
+          {STEPS.map((s) => {
+            const st = progress.steps[s.id];
+            const meta =
+              st.status === "done" && st.ms !== undefined
+                ? `${st.ms.toLocaleString()} ms`
+                : st.status === "active"
+                  ? s.id === "reason"
+                    ? `${cloudInline(progress, now)} · streaming`
+                    : "running"
+                  : st.status === "error"
+                    ? "stopped"
+                    : st.status === "skipped"
+                      ? "skipped"
+                      : "";
+            return (
+              <li
+                key={s.id}
+                className="grid grid-cols-[1.25rem_8.5rem_minmax(0,1fr)_auto] gap-x-2 whitespace-nowrap"
+                title={s.hint}
+                aria-current={st.status === "active" ? "step" : undefined}
+              >
+                <span aria-hidden className={MARK[st.status].cls}>
+                  {MARK[st.status].ch}
+                </span>
+                <span className={LABEL[st.status]}>{s.label.toLowerCase()}</span>
+                <span className="truncate text-stone-500">{where[s.id]}</span>
+                <span className="text-right tabular-nums text-stone-600" data-testid={`step-${s.id}-meta`}>
+                  {meta}
+                </span>
+                <span className="sr-only">{`${s.label}: ${st.status}`}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="h-6 truncate text-stone-500" aria-live="polite" data-testid="cloud-status">
+          {cloud}
+        </p>
+      </div>
     </div>
   );
 }
