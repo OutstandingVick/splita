@@ -191,6 +191,11 @@ npx firebase-tools deploy --only firestore
 
 Then open **/** → **Open workspace** → **Ask privately**.
 
+### 6. Deploy to Vercel
+
+See [docs/deploy-vercel.md](docs/deploy-vercel.md): Vercel settings for the monorepo, the
+environment variables, and the console steps for App Check with reCAPTCHA Enterprise.
+
 ---
 
 ## Testing
